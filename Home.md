@@ -367,23 +367,23 @@ Q6 -- No --&gt; Basic
 
 ## Table of contents
 
-1. [[Overview](https://github.com/hemanshu03/NimbusKV/wiki#1-overview-1)](https://github.com/hemanshu03/NimbusKV/wiki#1-overview-1)
-2. [[What's new in v3.0.1](https://github.com/hemanshu03/NimbusKV/wiki#2-whats-new-in-v301)](https://github.com/hemanshu03/NimbusKV/wiki#2-whats-new-in-v301)
-3. [[Install](https://github.com/hemanshu03/NimbusKV/wiki#3-install)](https://github.com/hemanshu03/NimbusKV/wiki#3-install)
-4. [[Quick start](https://github.com/hemanshu03/NimbusKV/wiki#4-quick-start)](https://github.com/hemanshu03/NimbusKV/wiki#4-quick-start)
-5. [[Core API](https://github.com/hemanshu03/NimbusKV/wiki#5-core-api)](https://github.com/hemanshu03/NimbusKV/wiki#5-core-api)
-6. [[TTL](https://github.com/hemanshu03/NimbusKV/wiki#6-ttl)](https://github.com/hemanshu03/NimbusKV/wiki#6-ttl)
-7. [[Reactive subscriptions](https://github.com/hemanshu03/NimbusKV/wiki#7-reactive-subscriptions)](https://github.com/hemanshu03/NimbusKV/wiki#7-reactive-subscriptions)
-8. [[Atomic compound updates](https://github.com/hemanshu03/NimbusKV/wiki#8-atomic-compound-updates)](https://github.com/hemanshu03/NimbusKV/wiki#8-atomic-compound-updates)
-9. [[Batch operations](https://github.com/hemanshu03/NimbusKV/wiki#9-batch-operations)](https://github.com/hemanshu03/NimbusKV/wiki#9-batch-operations)
-10. [`wait_for` — thread coordination](https://github.com/hemanshu03/NimbusKV/wiki#10-wait_for--thread-coordination-without-polling)
-11. [[Async](https://github.com/hemanshu03/NimbusKV/wiki#11-async)](https://github.com/hemanshu03/NimbusKV/wiki#11-async)
-12. [[Persistence backends](https://github.com/hemanshu03/NimbusKV/wiki#12-persistence-backends)](https://github.com/hemanshu03/NimbusKV/wiki#12-persistence-backends)
-13. [[Architecture](https://github.com/hemanshu03/NimbusKV/wiki#13-architecture)](https://github.com/hemanshu03/NimbusKV/wiki#13-architecture)
-14. [[Testing & CI](https://github.com/hemanshu03/NimbusKV/wiki#14-testing-and-ci)](https://github.com/hemanshu03/NimbusKV/wiki#14-testing-and-ci)
-15. [[What's explicitly not in this version](https://github.com/hemanshu03/NimbusKV/wiki#15-whats-explicitly-not-in-this-version)](https://github.com/hemanshu03/NimbusKV/wiki#15-whats-explicitly-not-in-this-version)
-16. [[License](https://github.com/hemanshu03/NimbusKV/wiki#16-license)](https://github.com/hemanshu03/NimbusKV/wiki#16-license)
-17. [[Contributing](https://github.com/hemanshu03/NimbusKV/wiki#17-contributing)](https://github.com/hemanshu03/NimbusKV/wiki#17-contributing)
+1. [Overview](https://github.com/hemanshu03/NimbusKV/wiki#1-overview-1)
+2. [What's new in v3.0.1?](https://github.com/hemanshu03/NimbusKV/wiki#2-whats-new-in-v301-1)
+3. [Install](https://github.com/hemanshu03/NimbusKV/wiki#3-install-1)
+4. [Quick start](https://github.com/hemanshu03/NimbusKV/wiki#4-quick-start-1)
+5. [Core API](https://github.com/hemanshu03/NimbusKV/wiki#5-core-api-1)
+6. [TTL](https://github.com/hemanshu03/NimbusKV/wiki#6-ttl-1)
+7. [Reactive subscriptions](https://github.com/hemanshu03/NimbusKV/wiki#7-reactive-subscriptions-1)
+8. [Atomic compound updates](https://github.com/hemanshu03/NimbusKV/wiki#8-atomic-compound-updates-1)
+9. [Batch operations](https://github.com/hemanshu03/NimbusKV/wiki#9-batch-operations-1)
+10. [`wait_for` - thread coordination](https://github.com/hemanshu03/NimbusKV/wiki#10-wait_for--thread-coordination-without-polling-1)
+11. [Async](https://github.com/hemanshu03/NimbusKV/wiki#11-async-1)
+12. [Persistence backends](https://github.com/hemanshu03/NimbusKV/wiki#12-persistence-backends-1)
+13. [Architecture](https://github.com/hemanshu03/NimbusKV/wiki#13-architecture-1)
+14. [Testing & CI](https://github.com/hemanshu03/NimbusKV/wiki#14-testing-and-ci-1)
+15. [What's explicitly not in this version](https://github.com/hemanshu03/NimbusKV/wiki#15-whats-explicitly-not-in-this-version-1)
+16. [License](https://github.com/hemanshu03/NimbusKV/wiki#16-license-1)
+17. [Contributing](https://github.com/hemanshu03/NimbusKV/wiki#17-contributing-1)
 
 ---
 
@@ -415,8 +415,8 @@ Key properties:
 
 | Property | Behavior |
 |---|---|
-| Reads | Never block — always read the current immutable snapshot |
-| Writes | Never lock the whole store — build → swap → retry on conflict |
+| Reads | Never block - always read the current immutable snapshot |
+| Writes | Never lock the whole store - build → swap → retry on conflict |
 | Concurrency model | Optimistic concurrency / STM-style, not "dict behind a mutex" |
 | Runtime | One codebase, auto-adapts to GIL vs free-threaded Python |
 | Reactivity | `subscribe()` push, `wait_for()` blocking-without-polling |
@@ -439,7 +439,7 @@ participant Store as ReactiveStore
 participant Sub as subscribe() callbacks
 
 rect rgb(255, 235, 235)
-note over App,Sub: v3.0.0 — bug
+note over App,Sub: v3.0.0 - bug
 App->>Atomic: atomic('counter', +1)
 Atomic->>Store: internal update (direct)
 Store-->>Atomic: new value
@@ -448,7 +448,7 @@ note right of Sub: notify_subscribers() never called
 end
 
 rect rgb(230, 255, 230)
-note over App,Sub: v3.0.1 — fixed
+note over App,Sub: v3.0.1 - fixed
 App->>Atomic: atomic('counter', +1)
 Atomic->>Store: read-modify-write + notify\n(single indivisible operation)
 Store->>Sub: notify_subscribers(key, 'set', old, new)
@@ -460,16 +460,16 @@ end
 **Practically:** if you combine `atomic()` with `subscribe()` or `wait_for()`, v3.0.0 would silently do nothing on the reactive side. v3.0.1 fixes this with no API changes.
 
 ### Added
-- Real `tests/` suite — 36 tests across CRUD, concurrency, TTL, reactive subscriptions, async, and all persistence backends.
+- Real `tests/` suite - 36 tests across CRUD, concurrency, TTL, reactive subscriptions, async, and all persistence backends.
 - CI across standard Python 3.9–3.13 **and** free-threaded 3.13t/3.14t.
-- `examples/session_store.py` and `examples/worker_pool.py` — the latter is what caught the `atomic()` bug during development.
+- `examples/session_store.py` and `examples/worker_pool.py` - the latter is what caught the `atomic()` bug during development.
 - `dev/API_REFERENCE.md`, generated from docstrings.
 - `CONTRIBUTING.md`, `.github/FUNDING.yml`.
 
 ### Not changed
 Every public API signature from v3.0.0 is identical. This is a bug-fix-plus-infrastructure release.
 
-> **Upgrade path:** `pip install -U nimbuskv` — no code changes required, unless you were relying on the buggy non-notifying behavior of `atomic()` (nothing reasonably would be).
+> **Upgrade path:** `pip install -U nimbuskv` - no code changes required, unless you were relying on the buggy non-notifying behavior of `atomic()` (nothing reasonably would be).
 
 ---
 
@@ -529,7 +529,7 @@ with NimbusKV() as ld:
 
 | Value | Meaning |
 |---|---|
-| `"memory"` (default) | No persistence — nothing survives a restart. |
+| `"memory"` (default) | No persistence - nothing survives a restart. |
 | `"sqlite:/path/to/file.db"` | SQLite-backed, file created if missing. |
 | `"redis://host:port/db"` | Redis-backed. Requires `pip install "nimbuskv[redis]"`. |
 | A `PersistenceBackend` instance | Custom backends or pre-configured clients (e.g. `fakeredis` for testing). |
@@ -550,7 +550,7 @@ Setting a key with no `ttl` cancels any previously pending expiry on that key.
 ld.get('foo')             # 123
 ld.get('missing', 'n/a')  # 'n/a'
 ```
-Always reads from memory — never touches the persistence backend, so this is fast regardless of backend.
+Always reads from memory - never touches the persistence backend, so this is fast regardless of backend.
 
 ### `delete(key) -> bool`
 
@@ -613,7 +613,7 @@ ld.set('temp', 1, ttl=1)
 # temp expire 1 -> None
 ```
 
-Re-setting a key's TTL before it fires correctly replaces the old deadline via an internal generation counter — the earlier schedule is invalidated, not left to fire alongside the new one, so you'll never see a spurious duplicate expiry event.
+Re-setting a key's TTL before it fires correctly replaces the old deadline via an internal generation counter - the earlier schedule is invalidated, not left to fire alongside the new one, so you'll never see a spurious duplicate expiry event.
 
 ---
 
@@ -647,7 +647,7 @@ Store-->>Caller: return (after callbacks run)
 note right of Sub1: callback raises? caught + logged,\nnever breaks the write path
 ```
 
-`event` is one of `'set'`, `'delete'`, `'expire'`. Callbacks run **synchronously**, in the thread that made the change, immediately after that write succeeds — keep them fast, since a slow callback delays that `set()`/`delete()`/`atomic()` call from returning. A subscriber that raises is caught and logged (via `logging.getLogger("nimbuskv")`) rather than propagating into the write path.
+`event` is one of `'set'`, `'delete'`, `'expire'`. Callbacks run **synchronously**, in the thread that made the change, immediately after that write succeeds - keep them fast, since a slow callback delays that `set()`/`delete()`/`atomic()` call from returning. A subscriber that raises is caught and logged (via `logging.getLogger("nimbuskv")`) rather than propagating into the write path.
 
 As of v3.0.1, **`atomic()` updates fire notifications correctly**, same as `set()`.
 
@@ -660,7 +660,7 @@ ld.set('counter', 0)
 ld.atomic('counter', lambda v: v + 1)   # -> 1, safe under concurrent writers
 ```
 
-`atomic()` replaces manual locking: instead of holding a lock while reading-modifying-writing a key, it applies your function via the retry-on-conflict path — no lock is ever held while your function runs. Your function must be **pure** (no side effects), since it may run more than once under contention.
+`atomic()` replaces manual locking: instead of holding a lock while reading-modifying-writing a key, it applies your function via the retry-on-conflict path - no lock is ever held while your function runs. Your function must be **pure** (no side effects), since it may run more than once under contention.
 
 ```mermaid
 flowchart TD
@@ -669,7 +669,7 @@ B --> C[Compute new value = fn old_value]
 C --> D{CAS swap succeeds?}
 D -- Yes --> E[Fire subscribe notification]
 E --> F[Return new value]
-D -- "No — another writer won" --> B
+D -- "No - another writer won" --> B
 ```
 
 ```python
@@ -719,7 +719,7 @@ ld.mset({'account_a': 90, 'account_b': 110})  # both change together, atomically
 
 ---
 
-## 10. `wait_for` — thread coordination without polling
+## 10. `wait_for` - thread coordination without polling
 
 ```python
 import threading
@@ -748,7 +748,7 @@ Store-->>C: predicate true → unblock, return 'done'
 deactivate Store
 ```
 
-Blocks the calling thread until `predicate(current_value)` is true, driven by the subscription system. Raises `TimeoutError` if `timeout` elapses first. Works correctly whether the triggering change comes from `set()`, `mset()`, or `atomic()` — as of v3.0.1, this is exactly the code path the v3.0.0 bug affected.
+Blocks the calling thread until `predicate(current_value)` is true, driven by the subscription system. Raises `TimeoutError` if `timeout` elapses first. Works correctly whether the triggering change comes from `set()`, `mset()`, or `atomic()` - as of v3.0.1, this is exactly the code path the v3.0.0 bug affected.
 
 See [`[examples/worker_pool.py](https://github.com/hemanshu03/NimbusKV/blob/v3.0.1-release/examples/worker_pool.py)`](https://github.com/hemanshu03/NimbusKV/blob/v3.0.1-release/examples/worker_pool.py) for a full producer/consumer example.
 
@@ -772,12 +772,12 @@ asyncio.run(main())
 ```mermaid
 flowchart TD
 A["await ld.aset(key, value)"] --> B{Backend attached?}
-B -- "memory only" --> C[Runs inline, no thread spawned\n— genuinely non-blocking]
+B -- "memory only" --> C[Runs inline, no thread spawned\n- genuinely non-blocking]
 B -- "sqlite / redis" --> D[In-memory part: inline, non-blocking]
 D --> E[Persistence write: delegated to\nthread-pool executor]
 ```
 
-For the default in-memory backend, `aget`/`aset`/`adelete`/`aexists` are **genuinely non-blocking** — no thread spawned, since there's no real I/O to hide behind an executor. When a real backend (SQLite/Redis) is attached, *only* the persistence write is delegated to a thread-pool executor; the in-memory part of every operation still never blocks.
+For the default in-memory backend, `aget`/`aset`/`adelete`/`aexists` are **genuinely non-blocking** - no thread spawned, since there's no real I/O to hide behind an executor. When a real backend (SQLite/Redis) is attached, *only* the persistence write is delegated to a thread-pool executor; the in-memory part of every operation still never blocks.
 
 ---
 
@@ -800,7 +800,7 @@ Sqlite -->|"on startup: load_all()"| Mem
 Redis -->|"on startup: load_all()"| Mem
 ```
 
-State is rehydrated from the backend on startup automatically; already-expired keys are skipped during rehydration. A backend is a **write-through mirror only** — it never sits on the read path.
+State is rehydrated from the backend on startup automatically; already-expired keys are skipped during rehydration. A backend is a **write-through mirror only** - it never sits on the read path.
 
 If you need a custom backend, subclass `PersistenceBackend`:
 
@@ -826,7 +826,7 @@ See [`[examples/session_store.py](https://github.com/hemanshu03/NimbusKV/blob/v3
 
 ```mermaid
 graph TD
-subgraph Public["NimbusKV — public API"]
+subgraph Public["NimbusKV - public API"]
 direction TB
 end
 
@@ -843,7 +843,7 @@ PBk --> Sqlite[SQLiteBackend]
 PBk --> Redis[RedisBackend]
 ```
 
-**Why not "true" lock-free CAS?** Python (free-threaded or not) doesn't expose a language-level atomic compare-and-swap to pure-Python code. What CPython does guarantee is that a single reference write isn't torn — readers always see either the fully-old or fully-new snapshot, never a half-written one. Readers exploit that directly (no lock, ever). Writers still need to detect "did I win the race," so the compare-and-swap step itself is guarded by a lock held only for that single comparison+assignment — nanoseconds, not the whole operation. This is the same pattern software-transactional-memory systems use in languages without native atomics.
+**Why not "true" lock-free CAS?** Python (free-threaded or not) doesn't expose a language-level atomic compare-and-swap to pure-Python code. What CPython does guarantee is that a single reference write isn't torn - readers always see either the fully-old or fully-new snapshot, never a half-written one. Readers exploit that directly (no lock, ever). Writers still need to detect "did I win the race," so the compare-and-swap step itself is guarded by a lock held only for that single comparison+assignment - nanoseconds, not the whole operation. This is the same pattern software-transactional-memory systems use in languages without native atomics.
 
 ```mermaid
 sequenceDiagram
@@ -859,7 +859,7 @@ Lock->>Snap: swap → A's snapshot
 Lock-->>W1: won
 W1->>Lock: release
 W2->>Lock: acquire (compare+assign)
-Lock-->>W2: lost — snapshot changed underneath
+Lock-->>W2: lost - snapshot changed underneath
 W2->>W2: retry: re-read + rebuild candidate
 W2->>Lock: acquire again
 Lock->>Snap: swap → B's snapshot
@@ -901,7 +901,7 @@ E --> F
 ## 15. What's explicitly not in this version
 
 - **Sandboxed callback execution.** A pre-3.0 version had a "sandbox" for callbacks; it was actually just a timeout wrapper, not real isolation, so calling it a sandbox was misleading. It was dropped rather than kept under a false name. Real isolation (subprocess/WASM-based) is a planned future addition.
-- **Manual locking (`lock()`/`unlock()`).** Doesn't fit an optimistic-concurrency design — `atomic()` is the replacement.
+- **Manual locking (`lock()`/`unlock()`).** Doesn't fit an optimistic-concurrency design - `atomic()` is the replacement.
 
 ---
 
@@ -913,7 +913,7 @@ GPL-3.0. See [`[LICENSE](https://github.com/hemanshu03/NimbusKV/blob/latest/LICE
 
 ## 17. Contributing
 
-See [`[CONTRIBUTING.md](https://github.com/hemanshu03/NimbusKV/blob/latest/CONTRIBUTING.md)`](https://github.com/hemanshu03/NimbusKV/blob/latest/CONTRIBUTING.md). Free-threaded (3.13t/3.14t) testing and bug reports are the most valuable contribution right now — it's the newest, least battle-tested part of the runtime story.
+See [`[CONTRIBUTING.md](https://github.com/hemanshu03/NimbusKV/blob/latest/CONTRIBUTING.md)`](https://github.com/hemanshu03/NimbusKV/blob/latest/CONTRIBUTING.md). Free-threaded (3.13t/3.14t) testing and bug reports are the most valuable contribution right now - it's the newest, least battle-tested part of the runtime story.
 
 ---
 
